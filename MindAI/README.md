@@ -1,56 +1,146 @@
-# MindAI — Mental Wellness Intelligence System
+# MindAI – AI-Powered Mental Wellness Intelligence System
 
-A professional, responsive website for the ANN-based Mental Wellness & Burnout Detection project.
+MindAI is an AI-powered mental wellness and burnout detection platform designed for Gen Z users. The system analyzes user responses related to sleep, anxiety, fatigue, and work-life balance using ANN-inspired assessment logic and explainable AI concepts.
 
-## 📁 Project Structure
+The platform generates personalized wellness recommendations, burnout risk levels, and SHAP-inspired factor explanations through an interactive and responsive user interface.
 
+---
+
+## Features
+
+- AI-powered burnout assessment
+- Personalized wellness recommendations
+- SHAP-inspired explainable AI visualization
+- Interactive assessment workflow
+- Responsive frontend design
+- Dynamic burnout scoring system
+- Mental wellness analytics
+- Privacy-focused local processing
+- Modern animated UI/UX
+- Mobile-friendly architecture
+
+---
+
+## Tech Stack
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- Python
+
+### Machine Learning
+- Artificial Neural Network (ANN)
+- SHAP Explainability Concepts
+
+### Tools
+- Git & GitHub
+
+---
+
+## Project Structure
+
+```bash
+ANN-PROJECT/
+│
+├── MindAI/
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   └── README.md
+│
+├── data/
+├── models/
+├── src/
+├── api.py
+├── requirement.txt
+└── .gitignore
 ```
-MindAI/
-├── index.html            ← Main HTML file (structure & content)
-├── css/
-│   └── style.css         ← All styles (layout, colors, animations)
-├── js/
-│   └── script.js         ← All interactivity & assessment logic
-├── assets/
-│   └── icons/
-│       └── brain.svg     ← Custom SVG icon
-└── README.md             ← This file
+
+---
+
+## How It Works
+
+1. Users answer a mental wellness assessment.
+2. The system evaluates burnout-related indicators such as:
+   - sleep patterns
+   - anxiety levels
+   - fatigue
+   - work/study balance
+3. ANN-inspired logic predicts burnout severity.
+4. SHAP-inspired explanations identify the most influential factors.
+5. Personalized wellness recommendations are generated instantly.
+
+---
+
+## Key Functionalities
+
+- Burnout risk prediction
+- Explainable AI insights
+- Personalized recovery plans
+- Interactive UI components
+- Dynamic burnout score visualization
+- Mental wellness awareness support
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/mindai-burnout-detection.git
 ```
 
-## 🚀 How to Run
+Go to project directory:
 
-1. Open `index.html` in any modern web browser — no server needed!
-2. Or drag and drop `index.html` into your browser window.
+```bash
+cd mindai-burnout-detection
+```
 
-## 🧠 What the Website Does
+Install dependencies:
 
-- **Burnout Assessment** — Interactive questionnaire (age, sleep, work hours, anxiety, fatigue)
-- **ANN Prediction** — Rule-based model replicating the trained Keras ANN decision boundaries
-- **SHAP Explanation** — Visual bar chart showing top 5 factors influencing the prediction
-- **Personalized Plan** — Evidence-based wellness recommendations (Yoga, Pranayama, Pomodoro, etc.)
+```bash
+pip install -r requirement.txt
+```
 
-## 📂 Files Explained
+Run the backend:
 
-| File | Purpose |
-|------|---------|
-| `index.html` | Page structure, all sections, form HTML |
-| `css/style.css` | Styles for layout, typography, colors, animations, responsive design |
-| `js/script.js` | Slider updates, form logic, prediction, plan generation, result rendering |
-| `assets/icons/brain.svg` | Custom SVG icon |
+```bash
+python api.py
+```
 
-## 🐍 Python → JavaScript Mapping
+Open `index.html` in your browser.
 
-| Python File | JS Equivalent |
-|-------------|---------------|
-| `app.py` | `runAssessment()` in script.js |
-| `data_preprocessing.py` | `buildFeatures()` in script.js |
-| `plan_generator.py` | `generatePlan()` in script.js |
-| `explainability.py` | `computeShapImportance()` in script.js |
+---
 
-## 🎨 Tech Stack
+## Future Improvements
 
-- Pure HTML5, CSS3, JavaScript (no frameworks)
-- Google Fonts: Cormorant Garamond + DM Sans
-- CSS Custom Properties (variables) for theming
-- Intersection Observer API for scroll animations
-- SVG for the burnout ring meter
+- Real ANN model integration
+- Authentication system
+- Cloud deployment
+- User progress tracking
+- Real-time analytics dashboard
+- Mental wellness chatbot
+- Database integration
+- Dark mode support
+
+---
+
+
+## Author
+
+Bhumi Gupta
+
+GitHub: https://github.com/bhumigpt
+
+LinkedIn: www.linkedin.com/in/bhumi-gupta08
+
+---
+
+## License
+
+This project is developed for educational and learning purposes.
