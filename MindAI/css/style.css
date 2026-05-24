@@ -1,0 +1,1296 @@
+/* ============================================================
+   MindAI — style.css
+   Main stylesheet for the Mental Wellness AI website.
+
+   TABLE OF CONTENTS
+   1.  CSS Variables (design tokens)
+   2.  Reset & Base
+   3.  Utility Classes
+   4.  Header / Navigation
+   5.  Hero Section
+   6.  Section Shared Styles
+   7.  How It Works (Steps)
+   8.  Features Section
+   9.  Assessment Form
+   10. Results Section
+   11. Footer
+   12. Animations & Scroll Reveal
+   13. Responsive (Mobile)
+============================================================ */
+
+
+/* ============================================================
+   1. CSS VARIABLES
+   Change colors, fonts, and spacing all from one place.
+============================================================ */
+:root {
+  /* Colors */
+  --color-bg: #06090f;
+  /* Main dark background */
+  --color-bg-card: #111827;
+  /* Card backgrounds */
+  --color-bg-dark: #080d17;
+  /* Slightly darker section bg */
+  --color-teal: #2dd4bf;
+  /* Primary accent */
+  --color-teal-dim: rgba(45, 212, 191, 0.12);
+  --color-teal-glow: rgba(45, 212, 191, 0.28);
+  --color-amber: #f59e0b;
+  /* Medium burnout color */
+  --color-rose: #fb7185;
+  /* High burnout color */
+  --color-lavender: #a78bfa;
+  /* SHAP bar accent */
+  --color-text: #e2e8f0;
+  /* Main text */
+  --color-muted: #64748b;
+  /* Secondary/muted text */
+  --color-border: rgba(255, 255, 255, 0.07);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --transition: 0.25s ease;
+}
+
+
+/* ============================================================
+   2. RESET & BASE STYLES
+   Remove browser default margins/padding; set sensible defaults.
+============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* padding included in width */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* smooth scrolling for anchor links */
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  /* prevent horizontal scroll */
+}
+
+/* Remove default list styling */
+ul {
+  list-style: none;
+}
+
+/* Make links inherit color by default */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Make images responsive */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Subtle noise overlay across whole page ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* ============================================================
+   3. UTILITY CLASSES
+   Small helper classes used throughout the page.
+============================================================ */
+
+/* Centered max-width wrapper */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Narrower container for forms & results */
+.container-narrow {
+  max-width: 760px;
+}
+
+/* Horizontal divider line */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+/* Primary button */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+    color var(--transition), border-color var(--transition);
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--color-teal);
+  color: var(--color-bg);
+  border-color: var(--color-teal);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px var(--color-teal-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+
+/* ============================================================
+   4. HEADER / NAVIGATION
+============================================================ */
+.site-header {
+  position: fixed;
+  /* stays at top on scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 9, 15, 0.75);
+  backdrop-filter: blur(18px);
+  /* frosted glass effect */
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--color-border);
+  transition: padding var(--transition);
+}
+
+/* Compact header on scroll (added by JS) */
+.site-header.scrolled {
+  padding: 0.9rem 3rem;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.logo span {
+  color: var(--color-teal);
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--color-teal);
+}
+
+/* CTA button inside nav */
+.nav-cta {
+  background: var(--color-teal-dim) !important;
+  border: 1px solid var(--color-teal) !important;
+  color: var(--color-teal) !important;
+  padding: 0.42rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  transition: background var(--transition), box-shadow var(--transition) !important;
+}
+
+.nav-cta:hover {
+  background: var(--color-teal-glow) !important;
+  box-shadow: 0 0 20px var(--color-teal-glow);
+}
+
+/* Hamburger menu (mobile only) */
+.hamburger {
+  display: none;
+  /* hidden on desktop */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Hamburger → X animation when menu is open */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ============================================================
+   5. HERO SECTION
+============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem var(--space-md) var(--space-xl);
+  overflow: hidden;
+}
+
+/* ── Animated background blobs ── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: blobFloat 10s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(45, 212, 191, 0.06);
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(167, 139, 250, 0.05);
+  bottom: -80px;
+  right: -80px;
+  animation-delay: -4s;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: rgba(251, 113, 133, 0.04);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -8s;
+}
+
+/* Hero content sits above the blobs */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Animated live badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--color-teal);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  background: var(--color-teal-dim);
+  margin-bottom: var(--space-lg);
+}
+
+/* Pulsing green dot inside badge */
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-teal);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Hero main headline */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  /* fluid font size */
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: var(--space-md);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--color-teal);
+}
+
+.hero-subtitle {
+  max-width: 560px;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  margin-bottom: var(--space-lg);
+}
+
+/* CTA buttons row */
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* Stats row under the CTA */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+
+/* Vertical divider between stats */
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--color-border);
+}
+
+
+/* ============================================================
+   6. SECTION SHARED STYLES
+============================================================ */
+.section {
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Slightly different background for alternating sections */
+.section-dark {
+  background: var(--color-bg-dark);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* Small uppercase category label above the title */
+.section-label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: var(--space-xs);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--color-teal);
+}
+
+.section-subtitle {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+
+/* ============================================================
+   7. HOW IT WORKS — STEP CARDS
+============================================================ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.step-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: relative;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.step-card:hover {
+  border-color: rgba(45, 212, 191, 0.35);
+  transform: translateY(-5px);
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--color-teal-dim);
+  line-height: 1;
+  margin-bottom: var(--space-sm);
+}
+
+.step-icon {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  font-size: 1.5rem;
+  opacity: 0.65;
+}
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.step-desc {
+  font-size: 0.87rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+
+/* ============================================================
+   8. FEATURES SECTION
+============================================================ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.feature-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.feature-card:hover {
+  border-color: rgba(45, 212, 191, 0.25);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  display: block;
+  font-size: 1.65rem;
+  margin-bottom: var(--space-sm);
+}
+
+.feature-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.feature-desc {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+
+/* ============================================================
+   9. ASSESSMENT FORM
+============================================================ */
+.form-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+}
+
+/* Each named block inside the form (Basic Info / Anxiety / Fatigue) */
+.form-block {
+  margin-bottom: var(--space-xl);
+}
+
+.form-block:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Block title (e.g. "🧑 Basic Information") */
+.form-block-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: var(--space-md);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Label + value on one row */
+.field-group {
+  margin-bottom: var(--space-md);
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--color-text);
+  margin-bottom: 0.65rem;
+}
+
+/* Live-updating number next to label */
+.field-value {
+  color: var(--color-teal);
+  font-weight: 500;
+  font-size: 0.95rem;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+/* Custom range slider */
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-teal);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
+  transition: transform var(--transition);
+  cursor: pointer;
+}
+
+.range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* Firefox */
+.range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-teal);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+/* Grid for dropdown selects */
+.select-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.select-wrap label {
+  font-size: 0.83rem;
+  color: var(--color-muted);
+}
+
+/* Custom select dropdown */
+.select-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  padding: 0.65rem 1rem;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+  /* custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+
+.select-input:focus {
+  border-color: var(--color-teal);
+}
+
+.select-input option {
+  background: var(--color-bg-card);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  margin-top: var(--space-lg);
+  padding: 1.1rem;
+  background: var(--color-teal);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(45, 212, 191, 0.35);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn.loading {
+  opacity: 0.7;
+  pointer-events: none;
+  /* disable click while loading */
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   10. RESULTS SECTION
+============================================================ */
+
+/* Individual result card */
+.result-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) 2.5rem;
+  margin-bottom: var(--space-md);
+  animation: fadeInUp 0.5s ease both;
+}
+
+.result-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: var(--space-md);
+}
+
+/* ── Burnout ring display ── */
+.burnout-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.ring-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+/* SVG rotated so arc starts at top */
+.ring-wrap svg {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  /* stroke-dashoffset animated by JS */
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 0.4s ease;
+}
+
+/* Centered text inside ring */
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-percent {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+}
+
+.ring-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+
+/* Burnout level badge */
+.burnout-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.burnout-badge.low {
+  background: rgba(45, 212, 191, 0.12);
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.burnout-badge.medium {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.burnout-badge.high {
+  background: rgba(251, 113, 133, 0.12);
+  border-color: var(--color-rose);
+  color: var(--color-rose);
+}
+
+.burnout-desc {
+  max-width: 380px;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* ── Wellness plan list ── */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Each plan item row */
+.plan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.55;
+  animation: fadeInUp 0.4s ease both;
+}
+/* ================================
+   💡 Smart Suggestions UI
+================================ */
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.6;
+
+  transition: transform var(--transition),
+              border-color var(--transition),
+              box-shadow var(--transition);
+
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* Hover effect (same as your cards) */
+.suggestion-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(45, 212, 191, 0.3);
+  box-shadow: 0 8px 25px rgba(45, 212, 191, 0.12);
+}
+
+/* Icon styling */
+.suggestion-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+
+  background: var(--color-teal-dim);
+  border-radius: 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 0.9rem;
+}
+
+/* Text */
+.suggestion-text {
+  flex: 1;
+}
+.plan-item-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--color-teal-dim);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* ── Reason list ── */
+.reason-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.reason-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.reason-item::before {
+  content: '→';
+  color: var(--color-teal);
+  flex-shrink: 0;
+  margin-top: 0.05em;
+}
+
+/* ── SHAP bars ── */
+.shap-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.shap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.shap-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.shap-score {
+  color: var(--color-teal);
+  font-weight: 500;
+}
+
+.shap-bar-bg {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.shap-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-teal), var(--color-lavender));
+  border-radius: var(--radius-pill);
+  width: 0;
+  /* starts at 0, JS animates to target */
+  transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Retake button area */
+.results-footer {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.results-footer .btn-ghost {
+  padding: 0.75rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+
+/* ============================================================
+   11. FOOTER
+============================================================ */
+.site-footer {
+  background: var(--color-bg-dark);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-xl) 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.footer-brand .logo {
+  font-size: 1.35rem;
+}
+
+.footer-brand p {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.footer-links a {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--color-teal);
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  text-align: right;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   12. ANIMATIONS & SCROLL REVEAL
+============================================================ */
+
+/* Scroll reveal — starts hidden */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* JS adds this class when element enters viewport */
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade in + slide up — used for result cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Blob floating animation */
+@keyframes blobFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(30px, 20px) scale(1.08);
+  }
+}
+
+/* Pulsing dot in hero badge */
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.55);
+  }
+}
+
+
+/* ============================================================
+   13. RESPONSIVE (MOBILE)
+   These rules only apply on small screens.
+============================================================ */
+
+/* Tablet (≤ 768px) */
+@media (max-width: 768px) {
+
+  /* Collapse navigation */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-sm);
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(6, 9, 15, 0.97);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 999;
+    animation: fadeInUp 0.25s ease;
+  }
+
+  /* Show nav when hamburger is open */
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Show hamburger button */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Adjust header padding */
+  .site-header {
+    padding: 1rem 1.5rem;
+  }
+
+  /* Section padding */
+  .section {
+    padding: var(--space-xl) 0;
+  }
+
+  /* Select grid → single column */
+  .select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Form card padding */
+  .form-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  /* Result card padding */
+  .result-card {
+    padding: var(--space-md);
+  }
+
+  /* Footer stacks vertically */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  .footer-note {
+    text-align: center;
+  }
+}
+
+/* Phone (≤ 480px) */
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: var(--space-md);
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
